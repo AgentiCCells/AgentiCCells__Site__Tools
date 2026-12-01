@@ -225,3 +225,6 @@ __marimo__/
 *.pem
 # build output
 _site/
+
+# Check tools installed with npm (Playwright) must never be committed (reviewer, round 3).
+node_modules/
