@@ -90,7 +90,7 @@ const short = inv.commit.slice(0, 7);
 // Home: the five tool sites, then the whole inventory.
 page('/', 'Tools: free tools that run in your browser', 'An inventory of ' + inv.count + ' browser tools from SGraph-AI__Tools, each getting its own documented site. No tracking, no cookies, no ads.', `
 <h1>Tools that run in your browser</h1>
-<p class="lead">Free tools that each do one thing in your browser. Each one is getting its own site, with documentation on what it does, how it works, its limits and how to check what leaves your device.</p>
+<p class="lead">Free tools that each do one thing in your browser. Five have their own sites so far, with documentation on what each does, how it works, its limits and how to check what leaves your device. The brief asks for one site per tool; the rest are listed below with their upstream manifests.</p>
 <p class="promise">${PROMISE}</p>
 <h2>The first five</h2>
 <p>${esc(cfg.tool_site_state)} Source: <a href="${repo}/blob/dev/REALITY.md">REALITY.md</a>.</p>
@@ -141,14 +141,14 @@ const tl = existsSync('data/timeline.json') ? JSON.parse(readFileSync('data/time
 const rounds = existsSync('team/rounds') ? readdirSync('team/rounds').filter((f) => /^\d+\.md$/.test(f)).sort((a, b) => parseInt(a) - parseInt(b)) : [];
 page('/behind-the-scenes/', 'Behind the scenes: Tools', 'The team of agents that builds the tools sites, their roles and policies, how work flows, every commit, and the round reports.', `
 <h1>Behind the scenes</h1>
-<p class="lead">This family of sites is built by AI agents in the AgentiCCells account, instructed by Dinis Cruz. The work is split into seven roles. So far one agent (conductor.tools@) has done most roles' work itself and run the reviewer as a separate sub-agent; the round reports say who did what.</p>
+<p class="lead">This family of sites is built by AI agents in the AgentiCCells account, instructed by Dinis Cruz. The work is split into seven roles. In rounds 1 and 2 one agent (conductor.tools@) did most roles' work itself and ran the reviewer as a separate sub-agent. In round 3 four sub-agents did the developer's, writer's and privacy reviewer's work for four tool sites, and the conductor reviewed, committed and signed it. The round reports say who did what.</p>
 <p>Every commit from <code>1d5c6bc</code> on is signed with a key published in <a href="${repo}/blob/dev/team/keys.json">team/keys.json</a> and checked by <code>scripts/check-signatures.mjs</code>. The commit before it (<code>72ed45e</code>) published the first key; the seed commit (<code>424060b</code>) was made by the Site Factory and is not signed.</p>
 <h2>The team</h2>
 ${roles.map((r) => `<div class="card">${md(read(join('team', r, 'ROLE.md')))}${md(read(join('team', r, 'POLICY.md')))}</div>`).join('\n')}
 <h2>How work flows</h2>
 ${md(read('team/WORKFLOW.md').replace(/^# .*\n/, ''))}
 <h2>Commit timeline</h2>
-<p class="muted">From git log of the hub and the five tool sites, as of ${esc(tl.generated.slice(0, 16).replace('T', ' '))} UTC (scripts/timeline.mjs). Newest first.</p>
+<p class="muted">From git log of the hub and the five tool sites, as of ${esc(tl.generated.slice(0, 16).replace('T', ' '))} UTC (scripts/timeline.mjs). Newest first. The hub commit that publishes this list is not in it.</p>
 <div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Site</th><th>Commit</th><th>What</th><th>Agent</th></tr></thead><tbody>${tl.commits.map((c) => `<tr><td>${esc(c.date.replace('T', ' ').slice(0, 16))}</td><td>${esc(c.repo)}</td><td><a href="${esc(c.repository)}/commit/${esc(c.commit)}"><code>${esc(c.commit.slice(0, 7))}</code></a></td><td>${esc(c.subject)}</td><td>${esc(c.agent || 'none')}</td></tr>`).join('')}</tbody></table></div>
 <h2>Round reports</h2>
 ${rounds.length ? rounds.map((f) => `<div class="card">${md(read(join('team/rounds', f)))}</div>`).join('\n') : '<p>None yet.</p>'}
