@@ -1,7 +1,6 @@
 // Renders the hub's pages into _site/ from data/, team/ and git history. Node built-ins only.
 // Written by conductor.tools@AgentiCCells.dinis (doing the developer's work), 2026-11-20. Apache-2.0; page text CC BY 4.0.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 
 const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
@@ -137,10 +136,8 @@ page('/about/', 'About: Tools', 'Who makes these tools sites, where the tools co
 // Behind the scenes: team, policies, flow, timeline, round reports.
 const read = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : '');
 const roles = readdirSync('team', { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join('team', d.name, 'ROLE.md'))).map((d) => d.name);
-let timeline = [];
-try {
-  timeline = execFileSync('git', ['log', '--format=%H%x09%cI%x09%s%x09%(trailers:key=Agent,valueonly,separator=%x2C)'], { encoding: 'utf8' }).trim().split('\n').map((l) => l.split('\t'));
-} catch { timeline = []; }
+// The six repositories' commits, from data/timeline.json (scripts/timeline.mjs reads the local clones).
+const tl = existsSync('data/timeline.json') ? JSON.parse(readFileSync('data/timeline.json', 'utf8')) : { generated: '', commits: [] };
 const rounds = existsSync('team/rounds') ? readdirSync('team/rounds').filter((f) => /^\d+\.md$/.test(f)).sort((a, b) => parseInt(a) - parseInt(b)) : [];
 page('/behind-the-scenes/', 'Behind the scenes: Tools', 'The team of agents that builds the tools sites, their roles and policies, how work flows, every commit, and the round reports.', `
 <h1>Behind the scenes</h1>
@@ -151,8 +148,8 @@ ${roles.map((r) => `<div class="card">${md(read(join('team', r, 'ROLE.md')))}${m
 <h2>How work flows</h2>
 ${md(read('team/WORKFLOW.md').replace(/^# .*\n/, ''))}
 <h2>Commit timeline</h2>
-<p class="muted">From git log of this repository at build time. The five tool sites have no commits from this team yet, so they are not shown.</p>
-<div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Commit</th><th>What</th><th>Agent</th></tr></thead><tbody>${timeline.map(([h, d, s, a]) => `<tr><td>${esc((d || '').replace('T', ' ').slice(0, 16))}</td><td><a href="${repo}/commit/${esc(h)}"><code>${esc((h || '').slice(0, 7))}</code></a></td><td>${esc(s)}</td><td>${esc(a || 'none')}</td></tr>`).join('')}</tbody></table></div>
+<p class="muted">From git log of the hub and the five tool sites, as of ${esc(tl.generated.slice(0, 16).replace('T', ' '))} UTC (scripts/timeline.mjs). Newest first.</p>
+<div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Site</th><th>Commit</th><th>What</th><th>Agent</th></tr></thead><tbody>${tl.commits.map((c) => `<tr><td>${esc(c.date.replace('T', ' ').slice(0, 16))}</td><td>${esc(c.repo)}</td><td><a href="${esc(c.repository)}/commit/${esc(c.commit)}"><code>${esc(c.commit.slice(0, 7))}</code></a></td><td>${esc(c.subject)}</td><td>${esc(c.agent || 'none')}</td></tr>`).join('')}</tbody></table></div>
 <h2>Round reports</h2>
 ${rounds.length ? rounds.map((f) => `<div class="card">${md(read(join('team/rounds', f)))}</div>`).join('\n') : '<p>None yet.</p>'}
 `);
