@@ -2,11 +2,41 @@
   "about": "The one setting for where the hub lives. Change domain to move it (cells.b@, 20 Nov 2026: tools.sovereignweb.site is pending Dinis's decision). hub.json live_address must match; the validator checks it.",
   "domain": "tools.agenticcells.site",
   "tool_sites": [
-    { "slug": "video-recorder", "url": "https://video-recorder.agenticcells.site", "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__Video-Recorder" },
-    { "slug": "file-encryptor", "url": "https://file-encryptor.agenticcells.site", "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__File-Encryptor" },
-    { "slug": "heic-converter", "url": "https://heic-converter.agenticcells.site", "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__HEIC-Converter" },
-    { "slug": "ssh-keygen", "url": "https://ssh-keygen.agenticcells.site", "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__SSH-Keygen" },
-    { "slug": "image-tools", "url": "https://image-tools.agenticcells.site", "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__Image-Tools" }
+    {
+      "slug": "video-recorder",
+      "url": "https://video-recorder.agenticcells.site",
+      "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__Video-Recorder",
+      "state": "live",
+      "note": "Camera, screen and audio recording. Saving to SG/Send and the Publish and YouTube hand-offs are removed."
+    },
+    {
+      "slug": "file-encryptor",
+      "url": "https://file-encryptor.agenticcells.site",
+      "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__File-Encryptor",
+      "state": "live",
+      "note": "AES-256-GCM with a random key held in the page."
+    },
+    {
+      "slug": "heic-converter",
+      "url": "https://heic-converter.agenticcells.site",
+      "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__HEIC-Converter",
+      "state": "in review",
+      "note": "HEIC photos to JPEG, PNG, WebP or AVIF. Video still frames are removed."
+    },
+    {
+      "slug": "ssh-keygen",
+      "url": "https://ssh-keygen.agenticcells.site",
+      "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__SSH-Keygen",
+      "state": "live",
+      "note": "Ed25519 key pairs, without a passphrase."
+    },
+    {
+      "slug": "image-tools",
+      "url": "https://image-tools.agenticcells.site",
+      "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__Image-Tools",
+      "state": "live",
+      "note": "Convert, resize, crop, redact and annotate. Sharing by link is removed."
+    }
   ],
-  "tool_site_state": "Each tool site was created by the Site Factory at about 19:12 UTC on 19 Nov 2026 from the template. As of 20 Nov 2026 the tools have not been added to these sites yet."
+  "tool_site_state": "Each tool site holds its tool, copied from SGraph-AI__Tools at commit a905a5c with anything that loaded from or sent to another host removed, and its own documentation."
 }

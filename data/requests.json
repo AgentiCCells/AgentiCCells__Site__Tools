@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-20",
+  "date": "2026-12-01",
   "how": "scripts/privacy-check.mjs: headless Chromium, fresh profile per page, the built site served locally; local URLs shown with the live origin",
   "pages": [
     {
