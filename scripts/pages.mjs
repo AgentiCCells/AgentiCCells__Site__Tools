@@ -88,7 +88,7 @@ const cats = [...new Set(inv.tools.map((t) => t.category))].sort();
 const short = inv.commit.slice(0, 7);
 
 // Home: the five tool sites, then the whole inventory.
-page('/', 'Tools: free tools that run in your browser', 'An inventory of ' + inv.count + ' browser tools from SGraph-AI__Tools, each getting its own documented site. No tracking, no cookies, no ads.', `
+page('/', 'Tools: free tools that run in your browser', 'An inventory of ' + inv.count + ' browser tools from SGraph-AI__Tools; five have their own documented sites so far. No tracking, no cookies, no ads.', `
 <h1>Tools that run in your browser</h1>
 <p class="lead">Free tools that each do one thing in your browser. Five have their own sites so far, with documentation on what each does, how it works, its limits and how to check what leaves your device. The brief asks for one site per tool; the rest are listed below with their upstream manifests.</p>
 <p class="promise">${PROMISE}</p>
